@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1E0A40">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>@delppy1_ — Media Kit 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ── TOKENS ── */
+:root {
+  --purple:       #6B3FA0;
+  --purple-dark:  #3D1F70;
+  --purple-deeper:#1E0A40;
+  --purple-ink:   #130630;
+  --purple-light: #9B6FD0;
+  --purple-pale:  #F2EBFC;
+  --purple-mid:   #C4A0E8;
+  --white:        #FFFFFF;
+  --off-white:    #F8F6FC;
+  --gray-100:     #F1EFF8;
+  --gray-200:     #E2DEEE;
+  --gray-400:     #8A86A0;
+  --gray-600:     #4A4560;
+  --gray-900:     #0E0B1A;
+  --gold:         #E8A020;
+  --green:        #1A8F5A;
+  --green-bg:     #E6F5EF;
+
+  /* fluid spacing */
+  --sp-xs:  clamp(8px,  1.5vw, 12px);
+  --sp-sm:  clamp(12px, 2vw,   18px);
+  --sp-md:  clamp(20px, 3vw,   28px);
+  --sp-lg:  clamp(32px, 5vw,   56px);
+  --sp-xl:  clamp(52px, 8vw,   88px);
+
+  /* fluid type */
+  --text-xs:  clamp(0.65rem, 1.8vw, 0.72rem);
+  --text-sm:  clamp(0.78rem, 2vw,   0.86rem);
+  --text-md:  clamp(0.9rem,  2.5vw, 1rem);
+  --text-lg:  clamp(1rem,    3vw,   1.15rem);
+
+  /* radius */
+  --r-sm:  10px;
+  --r-md:  16px;
+  --r-lg:  20px;
+  --r-xl:  28px;
+}
+
+/* ── BASE ── */
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--white);
+  color: var(--gray-900);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* safe areas for notched phones */
+  padding-left:  env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* ── DISPLAY FONT ── */
+.display {
+  font-family: 'Funnel Display', sans-serif;
+}
+
+/* ── WRAP ── */
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5vw, 40px);
+}
+
+/* ══════════════════════════════════
+   HERO
+══════════════════════════════════ */
+.hero {
+  background: var(--purple-deeper);
+  padding: var(--sp-xl) clamp(16px, 5vw, 40px) var(--sp-lg);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  /* safe area top for notched phones */
+  padding-top: calc(var(--sp-xl) + env(safe-area-inset-top));
+}
+
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(155,111,208,0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155,111,208,0.09) 1px, transparent 1px);
+  background-size: clamp(28px, 5vw, 44px) clamp(28px, 5vw, 44px);
+}
+
+.hero-glow {
+  position: absolute;
+  top: -15%; left: 50%; transform: translateX(-50%);
+  width: min(600px, 120vw); height: min(600px, 120vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(107,63,160,0.55) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 640px; margin: 0 auto;
+}
+
+.award-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(232,160,32,0.12);
+  border: 1px solid rgba(232,160,32,0.35);
+  color: var(--gold);
+  padding: 6px 14px; border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: var(--sp-md);
+  line-height: 1.4;
+}
+
+.hero-name {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: clamp(3.4rem, 16vw, 8.5rem);
+  font-weight: 800; line-height: 0.88;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--sp-sm);
+  /* prevent iOS font scaling */
+  -webkit-text-size-adjust: none;
+}
+.hero-name .at { color: var(--purple-mid); }
+
+.hero-tagline {
+  font-size: var(--text-md);
+  color: rgba(255,255,255,0.48);
+  font-weight: 300; line-height: 1.75;
+  max-width: 420px; margin: 0 auto var(--sp-lg);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-md); overflow: hidden;
+  max-width: 420px; margin: 0 auto;
+}
+.h-stat {
+  background: rgba(255,255,255,0.04);
+  padding: clamp(14px, 3vw, 22px) clamp(12px, 2.5vw, 18px);
+  text-align: center;
+}
+.h-stat-val {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: clamp(1.7rem, 6vw, 2.5rem);
+  font-weight: 800; color: var(--white);
+  line-height: 1; letter-spacing: -0.02em;
+}
+.h-stat-val em { color: var(--purple-mid); font-style: normal; }
+.h-stat-lbl {
+  font-size: var(--text-xs);
+  text-transform: uppercase; letter-spacing: 0.09em;
+  color: rgba(255,255,255,0.36);
+  margin-top: 5px; font-weight: 500;
+}
+
+/* ══════════════════════════════════
+   SECTION COMMONS
+══════════════════════════════════ */
+section { padding: var(--sp-xl) 0; }
+
+.sec-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--text-xs); text-transform: uppercase;
+  letter-spacing: 0.12em; font-weight: 600; color: var(--purple);
+  margin-bottom: 10px;
+}
+.sec-eyebrow::before {
+  content: ''; display: block;
+  width: 18px; height: 2px;
+  background: var(--purple); border-radius: 2px; flex-shrink: 0;
+}
+.dark .sec-eyebrow { color: var(--purple-mid); }
+.dark .sec-eyebrow::before { background: var(--purple-mid); }
+
+.sec-title {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: clamp(1.7rem, 5vw, 2.8rem);
+  font-weight: 800; line-height: 1.05;
+  letter-spacing: -0.03em; color: var(--gray-900);
+  margin-bottom: var(--sp-md);
+}
+.sec-title em { font-style: normal; color: var(--purple); }
+.dark .sec-title { color: var(--white); }
+.dark .sec-title em { color: var(--purple-mid); }
+
+/* ══════════════════════════════════
+   PLATFORMS
+══════════════════════════════════ */
+.plat-section { background: var(--off-white); }
+
+.plat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--gray-200);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-lg); overflow: hidden;
+}
+
+.plat-card {
+  background: var(--white);
+  padding: var(--sp-md);
+}
+
+.plat-top {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; margin-bottom: var(--sp-sm);
+  gap: 8px;
+}
+
+.plat-icon {
+  width: clamp(34px, 5vw, 42px);
+  height: clamp(34px, 5vw, 42px);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(15px, 3vw, 20px); flex-shrink: 0;
+}
+.ig-icon { background: #FFF0EB; }
+.tt-icon { background: #F0EEF8; }
+.yt-icon { background: #FFECEC; }
+
+.top25 {
+  background: var(--green-bg); color: var(--green);
+  font-size: var(--text-xs); font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px;
+  white-space: nowrap;
+}
+
+.plat-num {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  font-weight: 800; line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--gray-900); margin-bottom: 2px;
+}
+
+.plat-name {
+  font-size: var(--text-xs); text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--gray-400);
+  font-weight: 600; margin-bottom: var(--sp-sm);
+}
+
+.divider { height: 1px; background: var(--gray-200); margin-bottom: var(--sp-xs); }
+
+.metric {
+  display: flex; justify-content: space-between;
+  align-items: baseline; padding: 4px 0; gap: 8px;
+}
+.metric-k {
+  font-size: var(--text-xs); color: var(--gray-400);
+  flex-shrink: 0;
+}
+.metric-v {
+  font-size: var(--text-sm); font-weight: 600;
+  color: var(--gray-900); text-align: right;
+}
+
+/* ══════════════════════════════════
+   AUDIENCE
+══════════════════════════════════ */
+.aud-section { background: var(--purple-deeper); }
+
+.aud-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.aud-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-lg);
+  padding: var(--sp-md);
+}
+
+.aud-platform {
+  font-size: var(--text-xs); text-transform: uppercase;
+  letter-spacing: 0.1em; font-weight: 600;
+  color: var(--purple-mid); margin-bottom: 4px;
+}
+
+.aud-headline {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  font-weight: 700; color: var(--white);
+  line-height: 1.2; margin-bottom: var(--sp-sm);
+  letter-spacing: -0.02em;
+}
+
+/* country strip */
+.country-strip {
+  display: flex; border-radius: var(--r-sm); overflow: hidden;
+  margin-bottom: var(--sp-sm);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.country-seg {
+  flex: 1; padding: clamp(8px, 2vw, 12px) 4px; text-align: center;
+  background: rgba(255,255,255,0.05);
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.country-seg:last-child { border-right: none; }
+.c-flag {
+  font-size: clamp(1rem, 3.5vw, 1.3rem);
+  display: block; margin-bottom: 3px; line-height: 1;
+}
+.c-name {
+  font-size: clamp(0.48rem, 1.3vw, 0.58rem);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.38); font-weight: 600; display: block;
+}
+
+/* gender */
+.gender-bar {
+  display: flex; height: 6px; border-radius: 3px;
+  overflow: hidden; margin-bottom: 7px;
+}
+.g-m { background: var(--purple-light); }
+.g-f { background: rgba(196,160,232,0.3); }
+.gender-labels {
+  display: flex; justify-content: space-between;
+  font-size: var(--text-xs); font-weight: 600;
+  margin-bottom: var(--sp-sm);
+}
+.lm { color: var(--purple-mid); }
+.lf { color: rgba(255,255,255,0.3); }
+
+/* age */
+.age-row {
+  display: flex; align-items: center;
+  gap: clamp(6px, 1.5vw, 10px); margin-bottom: 8px;
+}
+.age-lbl {
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.36);
+  min-width: clamp(28px, 5vw, 38px); font-weight: 500;
+}
+.age-track {
+  flex: 1; height: 5px;
+  background: rgba(255,255,255,0.08); border-radius: 3px;
+}
+.age-fill {
+  height: 5px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--purple-light), var(--purple-mid));
+}
+.age-pct {
+  font-size: var(--text-xs); font-weight: 600;
+  color: var(--white);
+  min-width: clamp(28px, 5vw, 36px); text-align: right;
+}
+
+/* ══════════════════════════════════
+   RATES
+══════════════════════════════════ */
+.rates-section { background: var(--white); }
+
+.rates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--gray-200);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-lg); overflow: hidden;
+  margin-bottom: var(--sp-sm);
+}
+
+.rate-card {
+  background: var(--white);
+  padding: clamp(16px, 3vw, 26px);
+}
+
+.rate-card.wide {
+  grid-column: 1 / -1;
+  background: var(--purple-deeper);
+}
+
+.rate-plat {
+  font-size: var(--text-xs); text-transform: uppercase;
+  letter-spacing: 0.1em; font-weight: 700;
+  color: var(--purple); margin-bottom: 5px;
+}
+.rate-card.wide .rate-plat { color: var(--purple-mid); }
+
+.rate-name {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+  font-weight: 700; color: var(--gray-900);
+  margin-bottom: 5px; line-height: 1.2;
+}
+.rate-card.wide .rate-name { color: var(--white); }
+
+.rate-desc {
+  font-size: var(--text-xs); color: var(--gray-400);
+  margin-bottom: var(--sp-sm); line-height: 1.55;
+}
+.rate-card.wide .rate-desc { color: rgba(255,255,255,0.38); }
+
+.rate-price {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: clamp(1.45rem, 4.5vw, 2rem);
+  font-weight: 800; letter-spacing: -0.02em; color: var(--purple);
+}
+.rate-card.wide .rate-price { color: var(--purple-mid); }
+.rate-price small {
+  font-size: var(--text-xs); font-weight: 400;
+  color: var(--gray-400); letter-spacing: 0;
+  font-family: 'DM Sans', sans-serif;
+}
+.rate-card.wide .rate-price small { color: rgba(255,255,255,0.28); }
+
+.wide-inner {
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap;
+  gap: clamp(12px, 3vw, 20px);
+}
+
+.addons {
+  background: var(--purple-pale);
+  border-left: 3px solid var(--purple);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  padding: clamp(12px, 2.5vw, 18px) clamp(16px, 3vw, 22px);
+}
+.addons p {
+  font-size: var(--text-sm); color: var(--gray-600); line-height: 1.7;
+}
+.addons strong { color: var(--purple-dark); }
+
+/* ══════════════════════════════════
+   BRANDS
+══════════════════════════════════ */
+.brands-section { background: var(--off-white); }
+.brands-row { display: flex; flex-wrap: wrap; gap: clamp(8px, 2vw, 12px); }
+.brand-pill {
+  padding: clamp(8px, 2vw, 12px) clamp(16px, 3vw, 24px);
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 999px;
+  font-size: var(--text-sm); font-weight: 600; color: var(--gray-600);
+}
+
+/* ══════════════════════════════════
+   BEST FIT
+══════════════════════════════════ */
+.fit-section { background: var(--white); }
+.fit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 14px);
+}
+.fit-card {
+  padding: clamp(16px, 3vw, 22px);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-md);
+}
+.fit-icon { font-size: clamp(1.2rem, 3vw, 1.5rem); margin-bottom: 10px; display: block; }
+.fit-title {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: clamp(0.82rem, 2.2vw, 0.95rem);
+  font-weight: 700; color: var(--gray-900); margin-bottom: 4px;
+}
+.fit-desc { font-size: var(--text-xs); color: var(--gray-400); line-height: 1.55; }
+
+/* ══════════════════════════════════
+   CONTACT
+══════════════════════════════════ */
+.contact-section {
+  background: var(--purple-deeper);
+  padding: var(--sp-xl) clamp(16px, 5vw, 40px);
+  /* safe area bottom for iPhones */
+  padding-bottom: calc(var(--sp-xl) + env(safe-area-inset-bottom));
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.contact-glow {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: min(600px, 130vw); height: min(400px, 80vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(107,63,160,0.48) 0%, transparent 65%);
+  pointer-events: none;
+}
+.contact-inner { position: relative; z-index: 2; }
+
+.contact-name {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: clamp(2.8rem, 14vw, 7.5rem);
+  font-weight: 800; color: var(--white);
+  letter-spacing: -0.04em; line-height: 0.9;
+  margin-bottom: 14px;
+}
+.contact-name span { color: var(--purple-mid); }
+
+.contact-sub {
+  font-size: var(--text-md); color: rgba(255,255,255,0.38);
+  margin-bottom: clamp(24px, 5vw, 36px); font-weight: 300;
+}
+
+.contact-platforms {
+  display: flex; flex-wrap: wrap; gap: clamp(6px, 1.5vw, 10px);
+  justify-content: center;
+  margin-bottom: clamp(20px, 4vw, 30px);
+}
+.c-plat {
+  padding: clamp(5px, 1.5vw, 8px) clamp(12px, 2.5vw, 18px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 999px;
+  font-size: var(--text-xs); font-weight: 500;
+  color: rgba(255,255,255,0.5);
+}
+
+.contact-email {
+  display: inline-block;
+  font-family: 'Funnel Display', sans-serif;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  font-weight: 700; color: var(--purple-mid);
+  letter-spacing: -0.02em;
+  border-bottom: 2px solid rgba(196,160,232,0.28);
+  padding-bottom: 4px;
+}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+.footer-bar {
+  background: var(--purple-ink);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: clamp(14px, 2.5vw, 20px) clamp(16px, 5vw, 40px);
+  padding-bottom: calc(clamp(14px, 2.5vw, 20px) + env(safe-area-inset-bottom));
+  display: flex; flex-wrap: wrap; gap: 8px;
+  align-items: center; justify-content: space-between;
+}
+.footer-copy { font-size: var(--text-xs); color: rgba(255,255,255,0.18); }
+
+/* ══════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ══════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   Mobile-first → tablet → desktop
+══════════════════════════════════ */
+
+/* ── Small phones ≤ 380px ── */
+@media (max-width: 380px) {
+  .hero-name { font-size: clamp(2.8rem, 18vw, 3.6rem); }
+  .rates-grid { grid-template-columns: 1fr; }
+  .fit-grid    { grid-template-columns: 1fr; }
+  .aud-grid    { grid-template-columns: 1fr; }
+  .plat-grid   { grid-template-columns: 1fr; }
+  .c-name { font-size: 0.46rem; }
+}
+
+/* ── Phones 381–600px ── */
+@media (min-width: 381px) and (max-width: 600px) {
+  .plat-grid   { grid-template-columns: 1fr; }
+  .aud-grid    { grid-template-columns: 1fr; }
+  .rates-grid  { grid-template-columns: repeat(2, 1fr); }
+  .fit-grid    { grid-template-columns: repeat(2, 1fr); }
+  .rate-card.wide .wide-inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── Tablets 601–900px ── */
+@media (min-width: 601px) and (max-width: 900px) {
+  .plat-grid  { grid-template-columns: repeat(2, 1fr); }
+  .aud-grid   { grid-template-columns: repeat(2, 1fr); }
+  .rates-grid { grid-template-columns: repeat(2, 1fr); }
+  .fit-grid   { grid-template-columns: repeat(2, 1fr); }
+  .rate-card.wide { grid-column: 1 / -1; }
+}
+
+/* ── Footer on narrow screens ── */
+@media (max-width: 600px) {
+  .footer-bar { flex-direction: column; text-align: center; gap: 6px; }
+}
+
+/* ── Landscape orientation on phones ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { padding-top: clamp(32px, 6vh, 56px); }
+  .hero-name { font-size: clamp(2.4rem, 10vh, 4rem); letter-spacing: -0.02em; }
+  .hero-tagline { margin-bottom: clamp(20px, 4vh, 36px); }
+  .hero-stats { max-width: 540px; grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ── Hover only on true pointer devices (not touch) ── */
+@media (hover: hover) and (pointer: fine) {
+  .plat-card:hover   { background: var(--off-white); }
+  .fit-card:hover    { border-color: var(--purple); }
+  .brand-pill:hover  { border-color: var(--purple); color: var(--purple); }
+}
+
+/* ── High resolution / retina ── */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .divider { height: 0.5px; }
+  .gender-bar { height: 5px; }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="award-badge">🏆 Tech Content Creator of the Year · Creators Ghana &amp; Eminent Awards</div>
+    <h1 class="hero-name"><span class="at">@</span>delppy1_</h1>
+    <p class="hero-tagline">Award-winning tech &amp; AI creator helping brands reach engaged African audiences through trusted short-form content, product explainers, and creator-led campaigns.</p>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-val">627.5<em>K+</em></div>
+        <div class="h-stat-lbl">Total followers</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-val">7.4<em>%</em></div>
+        <div class="h-stat-lbl">IG engagement</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-val">2.1<em>M</em></div>
+        <div class="h-stat-lbl">Monthly reach</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-val">77<em>%</em></div>
+        <div class="h-stat-lbl">Male audience</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PLATFORMS ══ -->
+<section class="plat-section">
+  <div class="wrap">
+    <div class="sec-eyebrow reveal">Platform highlights</div>
+    <h2 class="sec-title reveal">Reach across <em>every screen</em></h2>
+    <div class="plat-grid reveal">
+
+      <div class="plat-card">
+        <div class="plat-top">
+          <div class="plat-icon ig-icon">📸</div>
+          <span class="top25">Top 25%</span>
+        </div>
+        <div class="plat-num">234.0K</div>
+        <div class="plat-name">Instagram</div>
+        <div class="divider"></div>
+        <div class="metric"><span class="metric-k">Engagement rate</span><span class="metric-v">7.4%</span></div>
+        <div class="metric"><span class="metric-k">30-day reach</span><span class="metric-v">2.1M</span></div>
+        <div class="metric"><span class="metric-k">Impressions (30d)</span><span class="metric-v">2.4M</span></div>
+        <div class="metric"><span class="metric-k">Avg Reels views</span><span class="metric-v">113.8K</span></div>
+        <div class="metric"><span class="metric-k">Avg likes</span><span class="metric-v">4,700</span></div>
+        <div class="metric"><span class="metric-k">Avg comments</span><span class="metric-v">119</span></div>
+        <div class="metric"><span class="metric-k">Avg story views</span><span class="metric-v">868</span></div>
+      </div>
+
+      <div class="plat-card">
+        <div class="plat-top">
+          <div class="plat-icon tt-icon">🎵</div>
+          <span class="top25">Top 25%</span>
+        </div>
+        <div class="plat-num">287.5K</div>
+        <div class="plat-name">TikTok — Smartphones &amp; Tech</div>
+        <div class="divider"></div>
+        <div class="metric"><span class="metric-k">Engagement rate</span><span class="metric-v">11.4%</span></div>
+        <div class="metric"><span class="metric-k">Avg views</span><span class="metric-v">12,400</span></div>
+        <div class="metric"><span class="metric-k">Avg likes</span><span class="metric-v">1,500</span></div>
+        <div class="metric"><span class="metric-k">Niche</span><span class="metric-v">Reviews · Tips · Accessories</span></div>
+      </div>
+
+      <div class="plat-card">
+        <div class="plat-top">
+          <div class="plat-icon tt-icon">🤖</div>
+          <span class="top25">Top 25%</span>
+        </div>
+        <div class="plat-num">21.9K</div>
+        <div class="plat-name">TikTok — AI &amp; Technology</div>
+        <div class="divider"></div>
+        <div class="metric"><span class="metric-k">Engagement rate</span><span class="metric-v">11.8%</span></div>
+        <div class="metric"><span class="metric-k">Avg views</span><span class="metric-v">18,100</span></div>
+        <div class="metric"><span class="metric-k">Avg likes</span><span class="metric-v">1,400</span></div>
+        <div class="metric"><span class="metric-k">Niche</span><span class="metric-v">AI Tools &amp; Technology</span></div>
+      </div>
+
+      <div class="plat-card">
+        <div class="plat-top">
+          <div class="plat-icon yt-icon">▶️</div>
+        </div>
+        <div class="plat-num">16.7K</div>
+        <div class="plat-name">YouTube</div>
+        <div class="divider"></div>
+        <div class="metric"><span class="metric-k">Content engagement</span><span class="metric-v">4.8%</span></div>
+        <div class="metric"><span class="metric-k">Avg video views</span><span class="metric-v">2,600</span></div>
+        <div class="metric"><span class="metric-k">Avg Shorts views</span><span class="metric-v">1,400</span></div>
+        <div class="metric"><span class="metric-k">Avg watch time</span><span class="metric-v">57 sec</span></div>
+        <div class="metric"><span class="metric-k">Top countries</span><span class="metric-v">GH · NG · KE · ZA · US</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ AUDIENCE ══ -->
+<section class="aud-section dark">
+  <div class="wrap">
+    <div class="sec-eyebrow reveal">Audience insights</div>
+    <h2 class="sec-title reveal">Who's <em>watching</em></h2>
+    <div class="aud-grid reveal">
+
+      <div class="aud-card">
+        <div class="aud-platform">Instagram · 234K followers</div>
+        <div class="aud-headline">Strong male-skewed,<br>25–44 core</div>
+        <div class="country-strip">
+          <div class="country-seg"><span class="c-flag">🇬🇭</span><span class="c-name">Ghana</span></div>
+          <div class="country-seg"><span class="c-flag">🇬🇧</span><span class="c-name">UK</span></div>
+          <div class="country-seg"><span class="c-flag">🇺🇸</span><span class="c-name">USA</span></div>
+          <div class="country-seg"><span class="c-flag">🇳🇬</span><span class="c-name">Nigeria</span></div>
+        </div>
+        <div class="gender-bar">
+          <div class="g-m" style="width:77.4%"></div>
+          <div class="g-f" style="width:22.6%"></div>
+        </div>
+        <div class="gender-labels">
+          <span class="lm">77.4% male</span>
+          <span class="lf">22.6% female</span>
+        </div>
+        <div class="age-row"><span class="age-lbl">25–34</span><div class="age-track"><div class="age-fill" style="width:43%"></div></div><span class="age-pct">43%</span></div>
+        <div class="age-row"><span class="age-lbl">35–44</span><div class="age-track"><div class="age-fill" style="width:26.3%"></div></div><span class="age-pct">26.3%</span></div>
+        <div class="age-row"><span class="age-lbl">18–24</span><div class="age-track"><div class="age-fill" style="width:13.2%"></div></div><span class="age-pct">13.2%</span></div>
+      </div>
+
+      <div class="aud-card">
+        <div class="aud-platform">TikTok · 309.4K followers</div>
+        <div class="aud-headline">Young, tech-curious,<br>pan-African reach</div>
+        <div class="country-strip">
+          <div class="country-seg"><span class="c-flag">🇬🇭</span><span class="c-name">Ghana</span></div>
+          <div class="country-seg"><span class="c-flag">🇺🇸</span><span class="c-name">USA</span></div>
+          <div class="country-seg"><span class="c-flag">🇳🇬</span><span class="c-name">Nigeria</span></div>
+          <div class="country-seg"><span class="c-flag">🇬🇧</span><span class="c-name">UK</span></div>
+        </div>
+        <div class="gender-bar">
+          <div class="g-m" style="width:77%"></div>
+          <div class="g-f" style="width:23%"></div>
+        </div>
+        <div class="gender-labels">
+          <span class="lm">77% male</span>
+          <span class="lf">23% female</span>
+        </div>
+        <div class="age-row"><span class="age-lbl">25–34</span><div class="age-track"><div class="age-fill" style="width:48.5%"></div></div><span class="age-pct">48.5%</span></div>
+        <div class="age-row"><span class="age-lbl">18–24</span><div class="age-track"><div class="age-fill" style="width:35.8%"></div></div><span class="age-pct">35.8%</span></div>
+        <div class="age-row"><span class="age-lbl">35–44</span><div class="age-track"><div class="age-fill" style="width:12%"></div></div><span class="age-pct">12%</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ RATES ══ -->
+<section class="rates-section">
+  <div class="wrap">
+    <div class="sec-eyebrow reveal">Investment</div>
+    <h2 class="sec-title reveal">Rates &amp; <em>packages</em></h2>
+    <div class="rates-grid reveal">
+      <div class="rate-card">
+        <div class="rate-plat">Instagram</div>
+        <div class="rate-name">Story set</div>
+        <div class="rate-desc">3–5 frames · link sticker / CTA</div>
+        <div class="rate-price">$150 <small>/ set</small></div>
+      </div>
+      <div class="rate-card">
+        <div class="rate-plat">Instagram</div>
+        <div class="rate-name">Instagram Reel</div>
+        <div class="rate-desc">Concept · filming · editing · posting</div>
+        <div class="rate-price">$600 <small>/ reel</small></div>
+      </div>
+      <div class="rate-card">
+        <div class="rate-plat">TikTok</div>
+        <div class="rate-name">TikTok video</div>
+        <div class="rate-desc">Concept · filming · editing · posting</div>
+        <div class="rate-price">$500 <small>/ video</small></div>
+      </div>
+      <div class="rate-card">
+        <div class="rate-plat">YouTube</div>
+        <div class="rate-name">YouTube integration</div>
+        <div class="rate-desc">Brand mention in long-form video</div>
+        <div class="rate-price">$250 <small>/ video</small></div>
+      </div>
+      <div class="rate-card">
+        <div class="rate-plat">YouTube</div>
+        <div class="rate-name">Dedicated YouTube video</div>
+        <div class="rate-desc">Full brand-focused long-form feature</div>
+        <div class="rate-price">$500 <small>/ video</small></div>
+      </div>
+      <div class="rate-card">
+        <div class="rate-plat">Bundle</div>
+        <div class="rate-name">Reel + story set</div>
+        <div class="rate-desc">1 Instagram Reel + 1 story set</div>
+        <div class="rate-price">$700 <small>/ package</small></div>
+      </div>
+      <div class="rate-card wide">
+        <div class="wide-inner">
+          <div>
+            <div class="rate-plat">Multi-platform · Best value</div>
+            <div class="rate-name">Cross-platform package</div>
+            <div class="rate-desc">Full campaign across Instagram, TikTok &amp; YouTube — maximum reach</div>
+          </div>
+          <div class="rate-price">$950 <small>/ campaign</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="addons reveal">
+      <p><strong>Add-ons available:</strong> usage rights · exclusivity · whitelisting · raw footage · extra revisions · rush turnaround · multi-month ambassador packages — all at custom rates. Rates vary based on campaign scope, deliverables, and turnaround time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BRANDS ══ -->
+<section class="brands-section">
+  <div class="wrap">
+    <div class="sec-eyebrow reveal">Track record</div>
+    <h2 class="sec-title reveal">Brands I've <em>worked with</em></h2>
+    <div class="brands-row reveal">
+      <div class="brand-pill">Google</div>
+      <div class="brand-pill">Meta AI</div>
+      <div class="brand-pill">Cert AI</div>
+      <div class="brand-pill">Copy.ai</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FIT ══ -->
+<section class="fit-section">
+  <div class="wrap">
+    <div class="sec-eyebrow reveal">Best fit for</div>
+    <h2 class="sec-title reveal">Built for <em>tech brands</em></h2>
+    <div class="fit-grid reveal">
+      <div class="fit-card"><span class="fit-icon">🤖</span><div class="fit-title">AI tools &amp; software</div><div class="fit-desc">Audience that actively explores and adopts new AI tools</div></div>
+      <div class="fit-card"><span class="fit-icon">📱</span><div class="fit-title">Smartphones &amp; consumer tech</div><div class="fit-desc">Trusted reviews that drive real purchase decisions</div></div>
+      <div class="fit-card"><span class="fit-icon">⚡</span><div class="fit-title">Productivity apps</div><div class="fit-desc">Digital services for a productivity-focused audience</div></div>
+      <div class="fit-card"><span class="fit-icon">🎓</span><div class="fit-title">Tech education</div><div class="fit-desc">Product explainers that simplify complex tools</div></div>
+      <div class="fit-card"><span class="fit-icon">🌍</span><div class="fit-title">African market entry</div><div class="fit-desc">Direct access to an engaged, digitally-native African audience</div></div>
+      <div class="fit-card"><span class="fit-icon">📣</span><div class="fit-title">Multi-platform campaigns</div><div class="fit-desc">Coordinated awareness across Instagram, TikTok &amp; YouTube</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact-section">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <h2 class="contact-name"><span>@</span>delppy1_</h2>
+    <p class="contact-sub">Open for partnerships, campaigns &amp; ambassadorships</p>
+    <div class="contact-platforms">
+      <span class="c-plat">Instagram · 234K</span>
+      <span class="c-plat">TikTok · 309.4K</span>
+      <span class="c-plat">YouTube · 16.7K</span>
+      <span class="c-plat">Facebook · 64.9K</span>
+      <span class="c-plat">X · 2.4K</span>
+    </div>
+    <div class="contact-email">business@delppy1_.com</div>
+  </div>
+</section>
+
+<div class="footer-bar">
+  <span class="footer-copy">© 2026 @delppy1_ · Media Kit</span>
+  <span class="footer-copy">Tech Content Creator of the Year · Creators Ghana &amp; Eminent Awards</span>
+</div>
+
+<script>
+  // Intersection observer for scroll reveals
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          obs.unobserve(e.target); // fire once
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  } else {
+    // Fallback: show everything immediately
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
